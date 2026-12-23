@@ -5,7 +5,7 @@ Market fişi. Liste, fiyat, karşılaştırma, hata ve kontrol listesi anlatan k
 ## Tarz
 - Her slayt aynı fiş: yukarıdan sarkar, altı tırtıklıdır, sonunda barkod vardır.
 - İçerik fiş diliyle yazılır: "1 x fazla sıcak su", "TOPLAM: 2 hata", "AYAR: +1 tık".
-- Kapakta ya da son slaytta bir kırmızı damga olur, biraz eğik. Yazıların üstüne binmez.
+- Kapakta ve son slaytta birer kırmızı damga olur, biraz eğik, en fazla iki satır. Yazıya ve barkoda binmez. Diğer slaytlarda barkodun üstü boş kalır, bu normal.
 
 ## Stil
 | Renk | Kod | Nerede |
@@ -16,7 +16,7 @@ Market fişi. Liste, fiyat, karşılaştırma, hata ve kontrol listesi anlatan k
 | Damga | `#D4372C` | sadece damga |
 
 ## Tipografi
-- Tek font: Martian Mono. Başlık 800, 92 px. Satırlar 400, 33 px. Toplam satırı 700, 40 px.
+- Tek font: Martian Mono. Başlık 800, 92 px. En uzun kelime 12 harften uzunsa ("bitiremiyorsun?") 72 px, 15 harften uzunsa 60 px. Karuseldeki bütün başlıklar aynı boyda kalır, kelime asla ortadan bölünmez. Satırlar 400, 33 px. Toplam satırı 700, 40 px.
 - Yazı 190 px ile 890 px arasında kalır.
 
 ## Yasak

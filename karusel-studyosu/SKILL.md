@@ -12,7 +12,7 @@ Kişiyle Türkçe ve sade konuş. Kod bilmediğini varsay: dosya adı ve komut a
 Projede `karusel-stilim.md` ara.
 
 - **Var:** oku, 3. adıma geç. Tekrar soru sorma.
-- **Yok:** 2. adımla başla. Stil belli olmadan slayt tasarlama.
+- **Yok:** 2. adımla başla. Skill'i kurarken projeye indirdiğin geçici repo klasörü kaldıysa önce onu sil. Stil belli olmadan slayt tasarlama.
 
 ## 2. Soruları sor
 
@@ -36,7 +36,7 @@ Cevapları projenin ana klasörüne `karusel-stilim.md` olarak yaz. Biçim: seç
 
 İçeriği iste ya da verdiği konudan çıkar. Tasarlamadan önce slayt slayt yazıyı göster:
 
-- İlk slayt kapak: en fazla 6 kelimelik tek başlık. Son slayt çağrı. Aradakilerde **tek fikir**.
+- İlk slayt kapak: en fazla 6 kelimelik tek başlık. Stilin örneğinde kapakta kısa bir liste ya da alt satır varsa o kalabilir. Son slayt çağrı. Aradakilerde **tek fikir**.
 - Toplam 4-10 slayt. Az içeriği uzatma.
 - Rakam, alıntı, sonuç ve ekran görüntüsü uydurma. Bilmediğin yere `[rakam?]` koy ve sor.
 - Klişe başlık yok: "Potansiyelini keşfet", "Bunu bilmiyorsan geride kalırsın" gibi.
@@ -48,7 +48,7 @@ Kişi "hemen yap" dediyse yazıyı göstermeden devam et.
 `karuseller/<tarih>-<kısa-ad>/` klasörünü aç ve içine koy:
 
 - `studyo/studyo.css` ve `studyo/studyo.js` (değiştirmeden)
-- Seçilen stilin `ornek.html` dosyası, `index.html` adıyla. Üç yolu düzelt: `../../studyo/studyo.css` → `studyo.css`, `../../studyo/studyo.js` → `studyo.js`
+- Seçilen stilin `ornek.html` dosyası, `index.html` adıyla. Yolları düzelt: `../../studyo/studyo.css` → `studyo.css`, `../../studyo/studyo.js` → `studyo.js`
 - Stilin görselleri (`kadife.jpg` gibi)
 
 Kendi stilini isteyenler için de en yakın örnekten başla, `<style>` bölümünü ve yerleşimi `karusel-stilim.md`'ye göre baştan yaz.
@@ -64,11 +64,11 @@ Kendi stilini isteyenler için de en yakın örnekten başla, `<style>` bölüm�
 
 ## 5. Kendin kontrol et, sonra aç
 
-Her slaytın PNG'sini al (6. adımdaki komut) ve **bak**: taşan ya da kesilen yazı, üst üste binen öğe, okunmayan renk, bozuk Türkçe harf, tek kelime kalan satır. Boş kalan slayt, tek başına anlaşılmayan başlık, kenarda yarım kalmış şekil de hata sayılır. Düzelt, tekrar bak. Kontrol etmeden gösterme.
+Her slaytın PNG'sini al (6. adımdaki komut) ve **bak**: taşan ya da kesilen yazı, üst üste binen öğe, okunmayan renk, bozuk Türkçe harf, tek kelime kalan satır. Kelime satır sonunda ortadan bölünmüşse ("bitiremiyors / un") o başlığın ve aynı türdeki diğer başlıkların puntosunu birlikte küçült. Boş kalan slayt, tek başına anlaşılmayan başlık, kenarda yarım kalmış şekil de hata sayılır. Düzelt, tekrar bak. Kontrol etmeden gösterme.
 
 Sonra `index.html` dosyasını kişinin tarayıcısında aç (Windows: `start`, macOS: `open`, Linux: `xdg-open`) ve aşağıdakini söyle. Claude uygulamasının önizleme panelinde açma: fontlar ve düğmeler orada gelmiyor. Stil örneklerini açarken de aynısı geçerli.
 
-> Stüdyo açıldı. Sürükleyerek taşı, yazıya çift tıklayıp değiştir. Benim yapmamı istediğin bir şey varsa öğeye tıkla, alttaki kutuya not yaz. Bitince "Claude'a kopyala"ya bas ve buraya yapıştır.
+> Stüdyo açıldı. Fare tekerleğiyle diğer slaytlara kay. Sürükleyerek taşı, yazıya çift tıklayıp değiştir. Benim yapmamı istediğin bir şey varsa öğeye tıkla, alttaki kutuya not yaz. Bitince "Claude'a kopyala"ya bas ve buraya yapıştır.
 
 **Yapıştırılan değişiklikler:** "Slayt 2, baslik: yeri left:80px top:240px; NOT: ..." biçiminde gelir. Yer, boy ve yazı değişikliklerini aynen işle. NOT satırlarını sen yap ve o öğedeki `data-not` özelliğini sil. Yazıdaki ` / ` satır sonudur. Söylenmeyen hiçbir şeyi değiştirme. Kişi "Kaydet" ile dosyanın üstüne yazmış olabilir, o yüzden önce dosyayı yeniden oku. Sonra değişen slaytların PNG'sini al ve bak. Kişinin taşıdığı bir şey başka bir öğeye biniyorsa ya da istediği renk okunmuyorsa istediğini yap, bunu söyle ve tek bir düzeltme öner. Bitince sayfayı yenilemesini söyle.
 

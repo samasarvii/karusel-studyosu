@@ -41,7 +41,7 @@
     secili = e; alt.hidden = !e; if (e) { e.classList.add('st-secili'); notKutu.value = e.dataset.not || ''; }
   };
   let yaziOnce = null;
-  const yaz = e => { sec(e); yaziOnce = resim(); e.contentEditable = 'true'; e.spellcheck = false; e.focus(); };
+  const yaz = e => { sec(e); yaziOnce = resim(); e.contentEditable = 'true'; e.spellcheck = false; e.focus(); getSelection().selectAllChildren(e); };
   const bitir = () => { if (!secili || secili.contentEditable !== 'true') return; secili.contentEditable = 'false'; secili.removeAttribute('contenteditable'); if (yaziOnce && resim().join() !== yaziOnce.join()) adim(yaziOnce); yaziOnce = null; };
 
   // --- sürükleme, ortaya yapışma ---
@@ -113,5 +113,7 @@
     const y = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[o.key];
     if (y) { o.preventDefault(); const a = o.shiftKey ? 10 : 1; if (!o.repeat) adim(); const k = kutu(secili); secili.style.left = k.x + y[0] * a + 'px'; secili.style.top = k.y + y[1] * a + 'px'; }
   });
+  // düz fare tekerleği yana kaydırır; sayfa ekrandan uzunsa normal çalışır
+  addEventListener('wheel', o => { const d = document.documentElement; if (o.ctrlKey || o.shiftKey || o.deltaX || d.scrollHeight > d.clientHeight + 2) return; o.preventDefault(); scrollBy(o.deltaY, 0); }, { passive: false });
   addEventListener('beforeunload', o => { if (!kaydedildi) o.preventDefault(); });
 })();
