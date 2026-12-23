@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tarzını seç</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#2a1417;color:#f3ead2;font:500 17px/1.45 Archivo,system-ui,sans-serif;padding:36px clamp(16px,4vw,56px) 130px}
+h1{font-size:34px;line-height:1.15;margin:0 0 6px;font-weight:800}
+h2{font-size:22px;margin:40px 0 14px;font-weight:800}
+p{margin:0;max-width:62ch}
+.kartlar{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.kart{all:unset;box-sizing:border-box;cursor:pointer;background:#1d0c0f;border-radius:16px;padding:12px;outline:3px solid transparent;outline-offset:0}
+.kart:hover{background:#3a1b20}
+.kart:focus-visible{outline-color:#f3ead2}
+.kart[aria-pressed=true]{outline-color:#f6d98e}
+.ikili{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cerceve{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:6px;background:#442126}
+.cerceve iframe{position:absolute;inset:0 auto auto 0;width:1080px;height:1350px;border:0;transform-origin:0 0;pointer-events:none}
+.ad{display:flex;gap:12px;align-items:center;margin:12px 4px 4px}
+.ad b{flex:none;min-width:38px;height:38px;padding:0 9px;border-radius:19px;display:grid;place-items:center;background:#442126;font-size:19px;font-weight:800}
+[aria-pressed=true] .ad b{background:#f6d98e;color:#2a1417}
+.ad strong,.ad small{display:block;font-weight:800;line-height:1.25}.ad small{font-weight:500;font-size:16px}
+#alt{position:fixed;inset:auto 0 0 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;background:#1d0c0f;padding:14px clamp(16px,4vw,56px)}
+#alt button{font:800 17px Archivo,sans-serif;background:#f6d98e;color:#2a1417;border:0;border-radius:12px;padding:13px 20px;cursor:pointer}
+#alt button:focus-visible{outline:3px solid #f3ead2;outline-offset:3px}
+</style></head><body>
+<h1>Tarzını seç</h1><p>Önce stilini, sonra yazı tipini ve renklerini seç. Yazı tipi ile renk birbirinin üstünde görünür. Kendi fontun ya da renklerin varsa Claude'a söyle, buraya eklesin.</p>
+<h2>Stil</h2><div class="kartlar" id="stil"></div>
+<h2>Yazı tipi</h2><div class="kartlar" id="yazi"></div>
+<h2>Renkler</h2><div class="kartlar" id="renk"></div>
+<div id="alt"><span role="status"></span><button>Seçimi kopyala</button></div>
+<script src="oneriler.js"></script>
+<script>
+const durum = document.querySelector('#alt span'), secim = {};
+const adres = (S, n, y, r) => `${S.taban}/ornek.html?s=${n}#tema=` + encodeURIComponent(JSON.stringify({ link: y.link, dosya: y.dosya, degisken: { ...y.degisken, ...r.degisken } }));
+const kart = (yer, no, o, secildi) => {
+  const k = document.createElement('button'); k.className = 'kart'; k.type = 'button';
+  k.innerHTML = '<div class="ikili">' + '<div class="cerceve"><iframe tabindex="-1" aria-hidden="true"></iframe></div>'.repeat(yer === 'renk' ? 4 : 2) + '</div><div class="ad"><b></b><span><strong></strong><small></small></span></div>';
+  k.querySelector('b').textContent = no; k.querySelector('strong').textContent = o.ad; k.querySelector('small').textContent = o.his;
+  k.onclick = secildi; document.getElementById(yer).append(k); return k;
+};
+const goster = (k, secili, S, y, r) => {
+  k.setAttribute('aria-pressed', secili);
+  k.querySelectorAll('iframe').forEach((f, i) => { const a = adres(S, i + 1, y, r); if (f.dataset.a !== a) { f.dataset.a = a; f.src = a; } });
+};
+const stiller = Object.entries(ONERILER).map(([id, S], i) => ({ id, S, k: kart('stil', i + 1, S, () => stilSec(id)) }));
+let kartlar = [];
+function stilSec(id) {
+  const S = ONERILER[id], B = id === SECILI.stil ? SECILI : {}, bul = (l, no) => l.find(o => o.id === no) || l[0];
+  Object.assign(secim, { id, S, yazi: bul(S.yazi, B.yazi), renk: bul(S.renk, B.renk) });
+  for (const tur of ['yazi', 'renk']) document.getElementById(tur).replaceChildren();
+  kartlar = ['yazi', 'renk'].flatMap(tur => S[tur].map(o => ({ tur, o, k: kart(tur, o.id, o, () => { secim[tur] = o; ciz(); }) })));
+  ciz(); olcekle();
+}
+const metin = () => `Stil ${secim.S.ad}, yazı tipi ${secim.yazi.id} (${secim.yazi.ad}), renk ${secim.renk.id} (${secim.renk.ad})`;
+function ciz() {
+  for (const { id, S, k } of stiller) goster(k, id === secim.id, S, S.yazi[0], S.renk[0]);
+  for (const { tur, o, k } of kartlar) goster(k, secim[tur] === o, secim.S, tur === 'yazi' ? o : secim.yazi, tur === 'renk' ? o : secim.renk);
+  durum.textContent = metin();
+}
+function olcekle() { document.querySelectorAll('.cerceve').forEach(c => { c.firstElementChild.style.transform = `scale(${c.clientWidth / 1080})`; }); }
+stilSec(ONERILER[SECILI.stil] ? SECILI.stil : 'kadife'); addEventListener('resize', olcekle);
+document.querySelector('#alt button').onclick = async () => {
+  const t = metin();
+  try { await navigator.clipboard.writeText(t); } catch { const a = document.createElement('textarea'); a.value = t; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); }
+  durum.textContent = 'Kopyalandı, Claude sohbetine yapıştır: ' + t;
+};
+</script></body></html>

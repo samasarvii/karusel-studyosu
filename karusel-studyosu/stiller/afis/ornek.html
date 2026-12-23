@@ -3,39 +3,43 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&display=swap">
 <link rel="stylesheet" href="../../studyo/studyo.css">
 <style>
-:root{--domates:#FF4A26;--pembe:#FFC2DD;--orman:#0C3B2E;--limon:#E9F56B}
-.slayt{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;color:var(--orman)}
-.domates{background:var(--domates)}.pembe{background:var(--pembe)}.limon{background:var(--limon)}.orman{background:var(--orman);color:var(--pembe)}
-.dev{font-size:262px;line-height:.84;letter-spacing:0;font-stretch:75%}
+:root{
+  /* renkler */
+  --ana:#FF4A26;--acik:#FFC2DD;--koyu:#0C3B2E;--parlak:#E9F56B;
+  /* yazı */
+  --baslik-font:"Bricolage Grotesque",sans-serif;--baslik-kalin:800;--baslik-en:75%;--dev-boy:262px;--dev-satir:.84;--metin-font:"Bricolage Grotesque",sans-serif}
+.slayt{font-family:var(--metin-font);font-weight:800;color:var(--koyu)}
+.ana{background:var(--ana)}.acik{background:var(--acik)}.parlak{background:var(--parlak)}.koyu{background:var(--koyu);color:var(--acik)}
+.dev{font-family:var(--baslik-font);font-weight:var(--baslik-kalin);font-stretch:var(--baslik-en);font-size:var(--dev-boy);line-height:var(--dev-satir);letter-spacing:0}
 .metin{font-size:54px;line-height:1.12;letter-spacing:-.02em;font-weight:600}
 .ust{font-size:34px;letter-spacing:-.01em}
 .sekil{pointer-events:auto}
 </style></head><body>
 <main id="tuval">
-<section class="slayt domates">
+<section class="slayt ana">
   <div class="el ust" data-el="hesap" style="left:64px;top:56px">@hesabin</div>
   <div class="el ust" data-el="sayac" style="left:950px;top:56px">1/4</div>
-  <svg class="el" data-el="fincan" style="left:420px;top:800px;width:700px;transform:rotate(-14deg)" viewBox="0 0 580 430"><path fill="none" stroke="#FFC2DD" stroke-width="44" d="M400 110h60a80 80 0 0 1 0 160h-60"/><path fill="#FFC2DD" d="M20 40h400v180a200 200 0 0 1-400 0z"/><ellipse cx="220" cy="40" rx="200" ry="38" fill="#0C3B2E"/></svg>
+  <svg class="el" data-el="fincan" style="left:420px;top:800px;width:700px;transform:rotate(-14deg)" viewBox="0 0 580 430"><path fill="none" style="stroke:var(--acik)" stroke-width="44" d="M400 110h60a80 80 0 0 1 0 160h-60"/><path style="fill:var(--acik)" d="M20 40h400v180a200 200 0 0 1-400 0z"/><ellipse cx="220" cy="40" rx="200" ry="38" style="fill:var(--koyu)"/></svg>
   <div class="el dev" data-el="baslik" style="left:56px;top:170px;width:980px">Kahven<br>neden<br>acı?</div>
 </section>
-<section class="slayt pembe">
+<section class="slayt acik">
   <div class="el ust" data-el="hesap" style="left:64px;top:56px">@hesabin</div>
+  <svg class="el" data-el="gunes" style="left:470px;top:-120px;width:760px" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" style="fill:var(--ana)"/></svg>
   <div class="el ust" data-el="sayac" style="left:950px;top:56px">2/4</div>
-  <svg class="el" data-el="gunes" style="left:470px;top:-120px;width:760px" viewBox="0 0 200 200"><circle cx="100" cy="100" r="100" fill="#FF4A26"/></svg>
   <div class="el dev" data-el="baslik" style="left:56px;top:500px;width:980px">Suyun<br>fazla<br>sıcak</div>
   <div class="el metin" data-el="metin" style="left:64px;top:1200px;width:960px">Kaynayınca yarım dakika bekle.</div>
 </section>
-<section class="slayt limon">
+<section class="slayt parlak">
   <div class="el ust" data-el="hesap" style="left:64px;top:56px">@hesabin</div>
   <div class="el ust" data-el="sayac" style="left:950px;top:56px">3/4</div>
   <div class="el dev" data-el="baslik" style="left:56px;top:170px;width:980px">Fazla<br>ince</div>
-  <svg class="el" data-el="tane" style="left:64px;top:660px;width:952px" viewBox="0 0 820 300"><g fill="#0C3B2E"><circle cx="60" cy="150" r="22"/><circle cx="150" cy="150" r="34"/><circle cx="270" cy="150" r="52"/><circle cx="430" cy="150" r="76"/></g><circle cx="670" cy="150" r="130" fill="#FF4A26"/></svg>
+  <svg class="el" data-el="tane" style="left:64px;top:660px;width:952px" viewBox="0 0 820 300"><g style="fill:var(--koyu)"><circle cx="60" cy="150" r="22"/><circle cx="150" cy="150" r="34"/><circle cx="270" cy="150" r="52"/><circle cx="430" cy="150" r="76"/></g><circle cx="670" cy="150" r="130" style="fill:var(--ana)"/></svg>
   <div class="el metin" data-el="metin" style="left:64px;top:1130px;width:900px">Değirmeni bir tık kalına al. Hâlâ acıysa bir tık daha.</div>
 </section>
-<section class="slayt orman">
+<section class="slayt koyu">
   <div class="el ust" data-el="hesap" style="left:64px;top:56px">@hesabin</div>
   <div class="el ust" data-el="sayac" style="left:950px;top:56px">4/4</div>
-  <svg class="el" data-el="fincan" style="left:-130px;top:900px;width:640px;transform:rotate(10deg)" viewBox="0 0 580 430"><path fill="none" stroke="#FF4A26" stroke-width="44" d="M400 110h60a80 80 0 0 1 0 160h-60"/><path fill="#FF4A26" d="M20 40h400v180a200 200 0 0 1-400 0z"/><ellipse cx="220" cy="40" rx="200" ry="38" fill="#E9F56B"/></svg>
+  <svg class="el" data-el="fincan" style="left:-130px;top:900px;width:640px;transform:rotate(10deg)" viewBox="0 0 580 430"><path fill="none" style="stroke:var(--ana)" stroke-width="44" d="M400 110h60a80 80 0 0 1 0 160h-60"/><path style="fill:var(--ana)" d="M20 40h400v180a200 200 0 0 1-400 0z"/><ellipse cx="220" cy="40" rx="200" ry="38" style="fill:var(--parlak)"/></svg>
   <div class="el dev" data-el="baslik" style="left:56px;top:170px;width:980px">Yarın<br>sabah<br>dene</div>
   <div class="el metin" data-el="metin" style="left:620px;top:1010px;width:420px">Kaydet, yarın lazım olacak.</div>
 </section>

@@ -3,15 +3,22 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Bodoni+Moda:ital,opsz,wght@0,6..96,800;1,6..96,800&display=swap">
 <link rel="stylesheet" href="../../studyo/studyo.css">
 <style>
-:root{--bordo:#640017;--krem:#EFEFC9;--altin:#F6D98E;--kahve:#2F1B1A;--zeytin:#5A5E27}
-.slayt{font-family:Archivo,sans-serif}
-.kadife{background:#3a0a14 url(kadife.jpg) center/cover;color:var(--krem)}
-.kagit{background:#ECE5C9 url(kagit.jpg) center/cover;color:var(--kahve)}
-.buyuk{font:800 170px/.98 "Bodoni Moda",serif;font-optical-sizing:none;font-variation-settings:'opsz' 11;letter-spacing:-.02em}
-.buyuk i{color:var(--altin)}.kagit .buyuk{color:var(--bordo);font-size:128px}.kagit .buyuk i{color:var(--zeytin)}
+:root{
+  /* renkler */
+  --kadife-ton:#640017;--kadife-karisim:normal;--kagit-ton:#ECE5C9;--kagit-karisim:normal;--sus:none;
+  --kadife-yazi:#EFEFC9;--kadife-vurgu:#F6D98E;--kagit-baslik:#640017;--kagit-vurgu:#5A5E27;--kagit-yazi:#2F1B1A;
+  /* yazı */
+  --baslik-font:"Bodoni Moda",serif;--baslik-kalin:800;--baslik-ayar:'opsz' 11;--baslik-aralik:-.02em;--metin-font:Archivo,sans-serif;
+  --kapak-boy:170px;--ic-boy:128px;--deger-boy:300px}
+.slayt{font-family:var(--metin-font)}
+.kadife{background:var(--kadife-ton) url(kadife.jpg) center/cover;background-blend-mode:var(--kadife-karisim);color:var(--kadife-yazi)}
+.kagit{background:var(--kagit-ton) url(kagit.jpg) center/cover;background-blend-mode:var(--kagit-karisim);color:var(--kagit-yazi)}
+.buyuk{font:var(--baslik-kalin) var(--kapak-boy)/.98 var(--baslik-font);font-optical-sizing:none;font-variation-settings:var(--baslik-ayar);letter-spacing:var(--baslik-aralik)}
+.buyuk i{color:var(--kadife-vurgu)}.kagit .buyuk{color:var(--kagit-baslik);font-size:var(--ic-boy)}.kagit .buyuk i{color:var(--kagit-vurgu)}
+.kadife img{filter:var(--sus)}
 .metin{font-weight:500;font-size:46px;line-height:1.35}
 .ust{font-weight:800;font-size:30px}
-.deger{font:italic 800 300px/1 "Bodoni Moda",serif;font-optical-sizing:none;font-variation-settings:'opsz' 11;color:var(--bordo);letter-spacing:-.04em}
+.deger{font:italic var(--baslik-kalin) var(--deger-boy)/1 var(--baslik-font);font-optical-sizing:none;font-variation-settings:var(--baslik-ayar);color:var(--kagit-baslik);letter-spacing:-.04em}
 </style></head><body>
 <main id="tuval">
 <section class="slayt kadife">

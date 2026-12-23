@@ -3,14 +3,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;700;800&display=swap">
 <link rel="stylesheet" href="../../studyo/studyo.css">
 <style>
-:root{--zemin:#9DB4C0;--kagit:#FBFCFA;--murekkep:#22262B;--damga:#D4372C}
-.slayt{font-family:"Martian Mono",monospace;background:var(--zemin);color:var(--murekkep)}
+:root{
+  /* renkler */
+  --zemin:#9DB4C0;--kagit:#FBFCFA;--murekkep:#22262B;--damga:#D4372C;
+  /* yazı */
+  --font:"Martian Mono",monospace;--kalin:800;--aralik:-.06em;--baslik-boy:92px;--baslik-satir:1.08;--satir-boy:33px;--toplam-boy:40px;--damga-boy:46px}
+.slayt{font-family:var(--font);background:var(--zemin);color:var(--murekkep)}
 .fis{left:130px;width:820px;background:var(--kagit);filter:drop-shadow(0 26px 30px rgba(20,35,45,.32));--d:20px;-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--d)) 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/calc(2*var(--d)) 100%}
-.baslik{font-weight:800;font-size:92px;line-height:1.08;letter-spacing:-.07em}
-.satir{font-weight:400;font-size:33px;line-height:1.5;letter-spacing:-.05em}
-.kalin{font-weight:700;font-size:40px;letter-spacing:-.05em}
+.baslik{font-weight:var(--kalin);font-size:var(--baslik-boy);line-height:var(--baslik-satir);letter-spacing:var(--aralik)}
+.satir{font-weight:400;font-size:var(--satir-boy);line-height:1.5;letter-spacing:var(--aralik)}
+.kalin{font-weight:var(--kalin);font-size:var(--toplam-boy);letter-spacing:var(--aralik)}
 .cizgi{height:0;border-top:5px dashed var(--murekkep);left:190px;width:700px}
-.damga{color:var(--damga);border:9px solid var(--damga);border-radius:16px;padding:10px 24px;font-weight:800;font-size:46px;line-height:1.3;letter-spacing:-.06em;opacity:.88}
+.damga{color:var(--damga);border:9px solid var(--damga);border-radius:16px;padding:10px 24px;font-weight:var(--kalin);font-size:var(--damga-boy);line-height:1.3;letter-spacing:var(--aralik);opacity:.88}
 .barkod{height:120px;background:repeating-linear-gradient(90deg,var(--murekkep) 0 5px,#0000 5px 11px,var(--murekkep) 11px 21px,#0000 21px 26px,var(--murekkep) 26px 29px,#0000 29px 40px)}
 </style></head><body>
 <main id="tuval">

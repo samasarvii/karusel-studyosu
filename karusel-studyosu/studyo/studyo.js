@@ -2,6 +2,18 @@
 (() => {
   const $ = (s, k = document) => k.querySelector(s), $$ = (s, k = document) => [...k.querySelectorAll(s)];
   const tuval = $('#tuval'), slaytlar = $$('.slayt');
+  // Seçim sayfası ve denemeler: #tema={"link":"Google Fonts adresi","dosya":{"aile":"yol"},"degisken":{"--ana":"#..."}}
+  const temaOku = () => {
+    let t; try { t = JSON.parse(decodeURIComponent(location.hash.replace(/^#tema=/, ''))); } catch { return; }
+    const kok = document.documentElement;
+    kok.removeAttribute('style');
+    for (const [k, v] of Object.entries(t.degisken || {})) kok.style.setProperty(k, v);
+    const link = t.link || '';
+    if (link.startsWith('https://fonts.googleapis.com/') && ![...document.styleSheets].some(s => s.href === link) && !$$('link').some(l => l.href === link)) document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: link }));
+    for (const [aile, yol] of Object.entries(t.dosya || {})) new FontFace(aile, `url("${yol}")`).load().then(f => document.fonts.add(f), () => {});
+  };
+  if (location.hash.startsWith('#tema=')) temaOku();
+  addEventListener('hashchange', temaOku);
   const tek = +new URLSearchParams(location.search).get('s');
   if (tek) { document.documentElement.classList.add('tek'); slaytlar[tek - 1]?.classList.add('goster'); return; }
 

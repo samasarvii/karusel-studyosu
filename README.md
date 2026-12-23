@@ -1,6 +1,6 @@
 # Karusel stüdyosu
 
-**Claude tarzını sorsun, karuselini o tarzda yapsın. Slaytlar resim olarak değil, sürükleyip düzenleyebildiğin bir stüdyoda açılsın.**
+**Claude tarzını sorsun, yazı tipi ve renk önersin, karuselini o tarzda yapsın. Slaytlar resim olarak değil, sürükleyip düzenleyebildiğin bir stüdyoda açılsın.**
 
 ## Promptu kopyala
 
@@ -9,7 +9,7 @@ Claude Code'da boş bir klasör aç, bunu yapıştır. Kutunun sağ üstündeki 
 ```
 https://github.com/samasarvii/karusel-studyosu reposundaki skill'i bu projeye yükle: karusel-studyosu klasörünü .claude/skills/ içine koy. Sonra içindeki SKILL.md dosyasını oku ve adımlarını uygula.
 
-Önce bana tarzımı tek tek sor, 3 hazır stili de göster. Cevaplarımı karusel-stilim.md dosyasına yaz. Sonra içeriğimi iste ve ilk karuselimi yap.
+Önce bana tarzımı tek tek sor: 3 hazır stili göster, yazı tipi ve renk paleti öner, istersem kendi fontumu ve renklerimi yükleyeyim. Cevaplarımı karusel-stilim.md dosyasına yaz. Sonra içeriğimi iste ve ilk karuselimi yap.
 
 Benimle Türkçe ve sade konuş.
 ```
@@ -18,7 +18,7 @@ Sonraki karusellerde "karusel yap" deyip içeriğini vermen yeterli. Tarzını t
 
 ## 3 hazır stil
 
-Aynı içerik, üç farklı tarz. Birini seç, rengini ve fontunu değiştir ya da beğendiğin görselleri at, kendi stilin çıksın.
+Aynı içerik, üç farklı tarz. Birini seç ya da beğendiğin görselleri at, kendi stilin çıksın.
 
 **Kadife:** koyu, dokulu, dergi gibi. Benim stilim.
 
@@ -31,6 +31,14 @@ Aynı içerik, üç farklı tarz. Birini seç, rengini ve fontunu değiştir ya 
 **Fiş:** market fişi gibi, biraz şakacı.
 
 <img src="assets/fis.jpg" alt="Mavi zeminde market fişine benzeyen dört slayt, barkod ve kırmızı damga">
+
+## Yazı tipi ve renkler
+
+Claude her stil için üç yazı tipi ve üç renk paleti önerir. Hepsini gerçek slaytların üstünde görüp seçersin.
+
+<img src="assets/secim.jpg" alt="Seçim sayfası: Kadife stili için üç yazı tipi ve bordo, zümrüt, gece mavisi renk paletleri">
+
+Kendi fontun varsa dosyasını sohbete sürükle ya da Google Fonts'taki adını yaz. Kendi renklerin varsa kodlarını, logonu ya da bir ekran görüntüsü at. Claude Türkçe harflere ve okunurluğa bakar, sana göstermeden devam etmez.
 
 Her stilin kuralları tek bir dosyada: [kadife](karusel-studyosu/stiller/kadife/stil.md), [afiş](karusel-studyosu/stiller/afis/stil.md), [fiş](karusel-studyosu/stiller/fis/stil.md). Kendi stil dosyanı elle yazmak istersen birini kopyalayıp değiştir.
 
